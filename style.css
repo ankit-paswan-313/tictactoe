@@ -1,0 +1,156 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080b18;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    text-align: center;
+    padding: 25px;
+    border-radius: 25px;
+    background: #11172b;
+    box-shadow: 0 0 35px #00e5ff30;
+}
+
+h1 {
+    font-size: 32px;
+    color: #00e5ff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #00e5ff;
+}
+
+.subtitle {
+    color: #9ca9c9;
+    margin-bottom: 25px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.score {
+    background: #1b2540;
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-width: 100px;
+}
+
+.score h3 {
+    color: #9ca9c9;
+    font-size: 14px;
+}
+
+.score p {
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+#status {
+    margin: 20px 0;
+    font-size: 18px;
+    color: #00e5ff;
+    min-height: 22px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.cell {
+    background: #1b2540;
+    border: 2px solid #273758;
+    border-radius: 15px;
+    font-size: clamp(35px, 12vw, 55px);
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    transition: 0.25s;
+}
+
+.cell:hover {
+    background: #26385d;
+    transform: scale(1.04);
+    border-color: #00e5ff;
+}
+
+.cell.x {
+    color: #00e5ff;
+    text-shadow: 0 0 15px #00e5ff;
+}
+
+.cell.o {
+    color: #ff4ecd;
+    text-shadow: 0 0 15px #ff4ecd;
+}
+
+.cell.winner {
+    background: #174b50;
+    border-color: #00ffb3;
+    animation: glow 0.8s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 5px #00ffb3;
+    }
+    to {
+        box-shadow: 0 0 25px #00ffb3;
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button.action {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: #00cce8;
+    color: #07111d;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button.action:hover {
+    background: #ff4ecd;
+    color: white;
+    transform: translateY(-3px);
+}
+
+footer {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #7d8ba9;
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 16px;
+    }
+}
